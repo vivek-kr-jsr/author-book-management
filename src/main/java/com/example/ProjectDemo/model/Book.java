@@ -1,31 +1,35 @@
 package com.example.ProjectDemo.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 @Entity
-public class Todo {
+public class Book {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "book_name")
     private String title;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private Status status;
+    @ManyToOne
+    @JoinColumn(name = "auther_id")
+    @JsonIgnore
+    private Author author;
 
-    public Todo() {
+    public Book(){
+
     }
 
-    public Todo(Long id, String title, Status status) {
+
+    public Book(Long id, String title, Author author) {
         this.id = id;
         this.title = title;
-        this.status = status;
+        this.author = author;
     }
 
-    // Getters & Setters
     public Long getId() {
         return id;
     }
@@ -42,11 +46,11 @@ public class Todo {
         this.title = title;
     }
 
-    public Status getStatus() {
-        return status;
+    public Author getAuthor() {
+        return author;
     }
 
-    public void setStatus(Status status) {
-        this.status = status;
+    public void setAuthor(Author author) {
+        this.author = author;
     }
 }

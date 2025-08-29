@@ -11,8 +11,11 @@ public class ProjectDemoApplication {
 	}
 
 }
-//Todo List
-// Add, Remove, update, modify
-// Filter
+// Liberay manngement Program one API
+//Table: Books,
+//Spring boot: passing substring of author name and get List of book
+
+// Author: Clen -> Search Book and author details
+//model: book and Author
 
 
